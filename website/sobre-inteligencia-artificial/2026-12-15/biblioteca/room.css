@@ -55,7 +55,9 @@
 #mast #listen time{padding-left:10px;border-left:1px solid #15352340;font-size:12px;font-variant-numeric:tabular-nums}
 #contextTitle{pointer-events:none;position:absolute;left:50%;transform:translate(-50%,6px);opacity:0;transition:.45s;font:20px News}
 #mast.away #contextTitle{opacity:1;transform:translate(-50%,0)}
-#contents{width:min(504px,100vw);padding:0 clamp(22px,3vw,36px) 26px;background:#0a201e;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ae9869 #0a201e;box-shadow:-22px 0 78px #02110d66}
+#contents{width:min(504px,100vw);padding:0 clamp(22px,3vw,36px) max(12px,env(safe-area-inset-bottom));background:#0a201e;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ae9869 #0a201e;box-shadow:-22px 0 78px #02110d66}
+#contents[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;height:100dvh}
+#contents .indexBody{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-inline:-8px;padding-inline:8px}
 #contents .contentsHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0a201e;z-index:1;padding:16px 0 10px}
 #contents #exitIndex{font:24px Arial;padding:0;width:40px;height:40px;border-color:#ffefd269}
 #contents h2{font-size:clamp(36px,5vw,50px);margin:8px 0 12px}
@@ -376,7 +378,7 @@ body:has(#scoreTime:disabled) .testChoices{display:none}
 #readerBody .tryFactors button{padding:8px 14px;min-height:44px}
 #readerBody .tryFactors button[aria-pressed=true]{background:#103931;color:#fff6e3}
 
-#contents .indexStudio{display:flex;align-items:center;gap:14px;padding:14px;margin:0 0 20px;background:#fff;color:#102825;border-radius:10px;text-decoration:none;font:15px/1.35 Arial}
+#contents .indexStudio{display:flex;align-items:center;gap:14px;padding:12px;margin:12px 0 0;background:#fff;color:#102825;border-radius:10px;text-decoration:none;font:15px/1.35 Arial}
 #contents .indexStudio img{width:clamp(78px,21vw,98px);height:auto;flex:none}
 #contents .indexStudio:after{margin-left:auto;font-size:18px}
 #contents .indexStudio:hover span,#contents .indexStudio:focus-visible span{text-decoration:underline}
