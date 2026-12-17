@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es-CR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sobre inteligencia artificial · Una Página de Internet</title>
+<link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="atlas.css">
+<body>
+<header><a href="#riemann" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g id="seal"></g></svg>Una Página de Internet</a>
+<button id="index">Índice <span>☰</span></button><button id="listen"><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z"/></svg><span>Escuchar todo</span></button></header>
+<main>
+<section id="riemann" class="hero" data-label="La hipótesis de Riemann" data-audio="0">
+<canvas id="dust"></canvas>
+<div><small>01 &nbsp; / &nbsp; 10　 ·　 Sobre inteligencia artificial</small>
+<h1>La hipótesis<br>de <i>Riemann.</i></h1>
+<p>Un matemático y una IA presentaron una prueba de más de 17 millones de líneas. ¿Cómo se revisa algo así?</p>
+<div class="row"><a class="gold" href="#primos">Explorar <span>↓</span></a><button class="local">Escuchar reseña</button></div></div>
+<aside><a href="#archivo" class="hot">＋</a><span>El archivo de la prueba</span></aside>
+<label>Recreación imaginaria · 2026</label>
+</section>
+<section id="primos" data-label="Qué es un primo" data-audio="1" class="grid">
+<article><small>01.1　 /　 El problema</small><h2>Las piezas de<br>los <i>números.</i></h2>
+<p>Un primo es un entero mayor que uno que solo se divide exactamente entre uno y él mismo. El 7 es primo. El 8 se desarma en 2 × 2 × 2.</p>
+<p>Todo entero mayor que uno se puede descomponer en primos de una sola manera, salvo el orden. Eso permite estudiar divisibilidad y sustenta sistemas de cifrado como RSA.</p>
+<p><b>¿Hay algún patrón en los espacios que dejan?</b> Al pasar de 2 a 3 avanzás un paso. Entre 23 y 29 hay seis.</p>
+<a href="https://mathworld.wolfram.com/SieveofEratosthenes.html">Criba de Eratóstenes</a> · <a href="https://www.rfc-editor.org/rfc/rfc8017">RSA</a></article>
+<div class="panel"><small>Elegí un número</small><div id="numbers"></div><output id="factor" aria-live="polite"></output><button id="sieve">Tachar múltiplos de 2</button></div>
+</section>
+<section data-audio="9" id="zeta" data-label="Riemann y la función zeta" class="grid ink">
+<figure><a href="https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg"><img src="assets/riemann.jpg" alt="Retrato histórico de Bernhard Riemann"></a><figcaption>Bernhard Riemann · 1863<br><a href="https://library.si.edu/es/image-gallery/73213">Colección del Smithsonian</a></figcaption></figure>
+<article><small>1859　 /　 Un cambio de perspectiva</small><h2>El secreto está<br>en los <i>ceros.</i></h2>
+<p>En 1859, Bernhard Riemann estudió cómo contar los primos hasta un límite. Para hacerlo, investigó una función llamada zeta. ¿Dónde están los primos en esa función?</p>
+<div class="math">\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s}=\prod_{p\;\text{primo}}\frac{1}{1-p^{-s}}</div>
+<p>La misma cantidad se puede calcular sumando sobre todos los enteros positivos o multiplicando un factor por cada primo. Al expandir el producto, cada entero aparece una vez gracias a su factorización única.</p>
+<details id="euler"><summary>Probarlo con s = 2</summary><p>El factor de 2 aporta 1 + 1/4 + 1/16 + … El de 3 aporta 1 + 1/9 + … Al multiplicarlos, 1/4 × 1/9 da 1/36. Es el término de 6, porque 6 = 2 × 3.</p><p>La identidad de arriba converge absolutamente para Re(s) &gt; 1. Para llegar hasta los ceros se usa una extensión matemática de la función llamada continuación analítica. Sustituir ½ en la serie original no funciona.</p><a href="https://dlmf.nist.gov/25.2">Definición de zeta</a></details>
+<a href="https://dlmf.nist.gov/27.4">Producto de Euler</a> · <a href="https://www.claymath.org/millennium/Riemann-Hypothesis/">La pregunta de 1859</a></article>
+</section>
+<section id="ceros" class="wide" data-label="La recta crítica" data-audio="2">
+<small>01.2　 /　 La hipótesis</small><h2>¿Siempre en la <i>misma línea?</i></h2>
+<p>Un cero es una entrada que hace que la función valga cero. Acá la entrada tiene dos coordenadas. La parte real indica cuánto te movés a la derecha y la imaginaria, cuánto subís. Riemann propuso que todos los ceros dentro de la franja de 0 a 1 caen justo en el medio.</p>
+<div class="math">\zeta(s)=0,\quad 0&lt;\Re(s)&lt;1\quad\Longrightarrow\quad\Re(s)=\tfrac12</div>
+<div class="panel"><div class="chartpair"><div><small>Plano complejo</small><canvas id="plane"></canvas></div><div><small>Recorrido por la recta ½ · Z(t)</small><canvas id="hardy"></canvas></div></div>
+<label for="zero">Elegí un cero o tocá la gráfica</label><input id="zero" type="range" min="1" max="13" value="1"><output id="coord"></output></div>
+<details id="hardy-info"><summary>¿Cómo se relacionan las dos gráficas?</summary><p>A la izquierda, cada punto indica dónde zeta se anula. A la derecha, caminamos hacia arriba por la recta crítica y graficamos una versión real de zeta, la función Z de Hardy. Esta conserva los ceros de zeta en esa recta. La altura t de la izquierda se lee horizontalmente a la derecha.</p><p>Los ceros triviales se encuentran en los enteros negativos pares. La curva real se muestrea en pasos de 0,05. El gráfico muestra una selección de ceros no triviales con t positivo. Comprobar un conjunto finito jamás alcanza para probar la afirmación universal.</p></details>
+<a href="https://dlmf.nist.gov/25.10">NIST · Ceros de zeta</a> · <a href="https://mpmath.org/doc/current/functions/zeta.html">Cálculo numérico</a>
+</section>
+<section id="ondas" class="wide ink" data-label="De ceros a primos" data-audio="3">
+<small>01.3　 /　 Experimento</small><h2>Reconstruí la <i>escalera.</i></h2>
+<p>En cada primo y en cada potencia de un primo, la escalera sube. El salto mide el logaritmo natural del primo base. Por ejemplo, 2, 4, 8 y 16 aportan el mismo salto. El 6 no aporta ninguno. Esta cuenta ponderada se llama función de Chebyshev.</p>
+<div class="panel"><div class="legend"><span>━ Escalera exacta</span><span>━ Suma aproximada</span></div><canvas id="waves"></canvas>
+<label for="pairs">Pares de ceros incluidos</label><input type="range" min="0" max="50" value="5" id="pairs"><output id="wavecount"></output><button id="sum">Sumar las ondas</button></div>
+<p>Cada par de ceros conjugados aporta una oscilación. Al sumarlas aparecen los escalones. Las ondulaciones junto a los saltos son normales al cortar la suma. Algunos puntos pueden empeorar al añadir un término.</p>
+<details id="formula"><summary>Ver la fórmula explícita y leerla</summary>
+<div class="math">\psi_0(x)=x-2\Re\lim_{T\to\infty}\sum_{0&lt;\Im\rho\le T}\frac{x^\rho}{\rho}-\log(2\pi)-\tfrac12\log(1-x^{-2})</div>
+<p>Para x mayor que uno, ρ recorre los ceros no triviales de altura positiva. El factor dos y la parte real incorporan sus conjugados. La suma se ordena por altura. En cada salto, ψ₀ toma el valor medio. La gráfica usa hasta 50 pares y dibuja los tramos de la escalera.</p><p>Si la parte real de ρ es ½, el tamaño de x elevado a ρ es la raíz cuadrada de x. Así, la ubicación de los ceros influye en cuánto puede desviarse la cuenta de primos de su tendencia.</p></details>
+<a href="https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf#page=200">Universidad de Uppsala · Fórmula explícita</a>
+</section>
+<section id="archivo" class="wide" data-label="El archivo de Lean" data-audio="4">
+<small>01.4　 /　 Noviembre de 2026</small><h2>¿Quién revisa <i>todo esto?</i></h2>
+<p>Imaginá que Riemann pudiera ver hoy la sala de la portada. Cada torre contiene parte de una demostración. Incluso con la sala llena de especialistas, ¿cómo comprobarían que no falta un solo paso?</p>
+<p>El 20 de noviembre de 2026, <b>Levent Alpöge</b> anunció una prueba desarrollada con <b>Claude</b>. La escribieron en Lean, un lenguaje en el que una computadora puede comprobar que cada paso se deduce de las definiciones, los axiomas y los resultados anteriores.</p>
+<figure id="lectura"><div class="folio"><img src="assets/lectura.webp" alt="Escena imaginaria de Riemann ante las pilas de código y los revisores"><a href="#original" aria-label="Abrir la prueba original">1</a><a href="#legible" aria-label="Abrir la edición legible">2</a><a href="#compacta" aria-label="Abrir la edición compacta">3</a></div><figcaption>Escena imaginaria · Riemann ante el archivo de 2026. Ilustración generada con IA. Elegí un número sobre el papel para abrir una edición.</figcaption></figure>
+<div class="panel"><div class="row"><small>Archivo comparado</small><button id="metric">Contar también comentarios y blancos</button></div><div id="stacks"></div>
+<p id="scale"></p><div id="file" aria-live="polite"></div></div>
+<details id="lean"><summary>¿Qué comprueba Lean y qué hace una persona?</summary>
+<p>Claude ayudó a construir el argumento. Lean comprueba una formalización. Un matemático debe comprobar además que los símbolos expresan la pregunta correcta y qué supuestos se usaron. Distintos verificadores pueden revisar la misma prueba.</p>
+<pre>example (a b : ℕ) : a + b = b + a := by
+  exact Nat.add_comm a b</pre><p>Ejemplo didáctico. La primera línea dice que intercambiar dos números naturales no altera su suma. La segunda aplica un teorema ya comprobado. La prueba de Riemann enlaza resultados mucho más complejos.</p><a href="https://lean-lang.org/learn/">Aprender Lean</a></details>
+<details id="fechas"><summary>Qué se verificó y qué sigue en estudio</summary>
+<p><a href="https://alpo.ge/remark.pdf">20 nov · Alpöge y Claude</a> presentaron resultados para la hipótesis clásica y para funciones L de Dirichlet. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">21 nov · Lean y Mathlib</a> certificaron el enunciado clásico y su prueba. <a href="https://github.com/lsernau/grh-lean">25 nov · Sernau, colegas de Anthropic y Claude</a> publicaron dos reescrituras de los mismos cinco teoremas. <a href="https://math.mit.edu/~drew/shortgrh/">Andrew Sutherland verificó por separado las dos ediciones</a>.</p>
+<p><a href="https://www.claymath.org/news/millennium-prize-problems-update/">4 dic · Instituto Clay</a> destacó la trascendencia del anuncio y el trabajo pendiente para comprender el argumento. <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_erh/">12 dic · Otra vía</a>. OpenAI publicó una prueba distinta para funciones zeta de Dedekind de cuerpos numéricos. Para los racionales se recupera la hipótesis clásica. Michael Rubinstein documentó comprobaciones formales. Esta vía no forma parte de las tres pilas.</p></details>
+<a href="https://math.mit.edu/~drew/shortgrh/">MIT · Recuento y comprobaciones</a> · <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Guía de lectura</a>
+</section>
+<section data-audio="10" id="consecuencias" class="wide" data-label="Qué cambia con Riemann">
+<small>01.5　 /　 Consecuencias</small><h2>Si Riemann tenía <i>razón…</i></h2>
+<p>Hay teoremas que dicen «si la hipótesis es cierta, entonces…». Los dos siguientes van en ambos sentidos. Demostrar cualquiera de estas afirmaciones para todos los valores indicados también bastaría para demostrar la hipótesis.</p>
+<details id="schoenfeld"><summary>Schoenfeld · Cuánto puede alejarse la escalera</summary><p>A partir de 73,2, la diferencia entre la cuenta ponderada de primos y la recta de referencia queda encerrada en una banda precisa.</p><div class="math">|\psi(x)-x|&lt;\frac{\sqrt{x}\log^2 x}{8\pi},\quad x\ge73.2</div><p>Acá ψ suma el salto completo en cada potencia prima. Sutherland documenta la deducción formal de esta cota a partir de la versión compacta.</p><a href="https://math.mit.edu/~drew/shortgrh/">Ver la deducción en Lean</a></details>
+<details id="robin"><summary>Robin · Cuánto pueden sumar los divisores</summary><p>Sumá los divisores positivos de un entero n, incluido él mismo. Por ejemplo, para 6 se obtiene 1 + 2 + 3 + 6 = 12. Robin mostró que la hipótesis equivale a que, para todo entero mayor que 5040, la suma nunca alcance este límite.</p>
+<div class="math">\sigma(n)&lt;e^\gamma n\log\log n,\quad n&gt;5040</div>
+<label for="integer">Probá un entero entre 5041 y 100 000</label><input id="integer" type="number" value="5041" min="5041" max="100000"><output id="divisors"></output><p>γ es la constante de Euler y Mascheroni. Probar casos individuales ilustra el teorema. Una prueba debe incluir todos los enteros del intervalo infinito.</p><a href="https://arxiv.org/pdf/1112.6010#page=2">Teorema de Robin</a></details>
+<a href="#origenes" class="next">Ir al capítulo 02 · Los orígenes ↓</a></section>
+<section class="hero" id="origenes" data-label="Los orígenes" data-audio="5">
+<div><small>02 &nbsp; / &nbsp; 10　 ·　 hacia 1274 — 1956</small>
+<h1>Antes de la<br><i>inteligencia.</i></h1>
+<p>Si una máquina puede comprobar una demostración, ¿cómo aprendimos a darle instrucciones tan precisas?</p>
+<div class="row"><a class="gold" href="#dartmouth">Abrir el archivo ↓</a><button class="local">Escuchar reseña</button></div></div><label>Maqueta imaginaria · Modelo de 1936</label>
+</section>
+<section data-audio="11" id="dartmouth" class="grid" data-label="Dartmouth y el juego de imitación">
+<article><small>1956　 /　 Dartmouth</small><h2>Un nombre para una <i>ambición.</i></h2>
+<p>En el verano de 1956, investigadores de distintas disciplinas se reunieron en Dartmouth. Un año antes, la propuesta de John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon ya contenía las palabras <em>artificial intelligence</em>.</p>
+<p>Partían de una conjetura. Tal vez fuera posible describir el aprendizaje con tanta precisión que una máquina pudiera reproducirlo.</p>
+<a href="https://ai.dartmouth.edu/founding-and-future-ai">Archivo de Dartmouth</a>
+<details id="imitacion"><summary>1950 · ¿Cómo reconocerías inteligencia?</summary><p>Alan Turing propuso sustituir una discusión sobre qué significa pensar por una prueba de comportamiento. En una versión del juego de imitación, alguien intercambia mensajes escritos e intenta distinguir a una máquina de una persona.</p><p>Que un juez se equivoque dice algo sobre la conversación. Por sí solo, el resultado no establece que la máquina tenga conciencia.</p><a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Computing Machinery and Intelligence</a></details></article>
+<div class="letter"><small>Transcripción parcial · 31 VIII 1955</small><h3>A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</h3><hr>J. McCarthy<br>M. L. Minsky<br>N. Rochester<br>C. E. Shannon<hr><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html">Leer la propuesta completa</a></div>
+</section>
+<section id="neurona" class="grid ink" data-label="Una neurona que hace lógica" data-audio="6">
+<article><small>1943　 /　 McCulloch y Pitts</small><h2>Cuando dos señales <i>coinciden.</i></h2><p>Una neurona se activa o permanece en silencio. Warren McCulloch y Walter Pitts estudiaron cómo redes de unidades idealizadas podían representar relaciones lógicas.</p><p>Esta versión simplificada necesita dos señales. Alterá las entradas para comprobar las cuatro posibilidades. El umbral lo fijamos nosotros. La neurona no está aprendiendo.</p><a href="https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf">Artículo de 1943</a></article>
+<div class="board"><div class="math">y=\begin{cases}1&amp;x_1+x_2\ge 2\\0&amp;x_1+x_2&lt;2\end{cases}</div>
+<div class="circuit"><div><button id="x1">A · 0</button><button id="x2">B · 0</button></div><div>⟶　Σ　⟶</div><output id="bulb">0</output></div>
+<table><thead><tr><th>A</th><th>B</th><th>Salida</th></tr></thead><tbody id="truth"></tbody></table></div>
+</section>
+<section id="turing" class="wide" data-label="La máquina de Turing" data-audio="7">
+<small>1936　 /　 Alan Turing</small><h2>Una cinta. Una regla.<br><i>Sumar uno.</i></h2>
+<p>Turing imaginó una máquina que lee un símbolo y consulta una regla para decidir qué escribir, hacia dónde moverse y qué hacer después. Una máquina universal puede simular a otras si recibe sus instrucciones codificadas.</p>
+<p>Esta es una interpretación actual del modelo abstracto. Programamos un ejemplo propio. En binario, las posiciones valen 8, 4, 2 y 1. El número 1011 representa once. ¿Qué pasa si sumamos uno?</p>
+<div id="machine">
+<div class="plate"><span>MODELO  ·  1936</span><span>+ 1</span></div>
+<div id="window"><div id="strip"></div><div id="reader"></div></div>
+<output id="step"></output>
+<div class="row"><button id="prev">← Atrás</button><button id="advance">Paso →</button><button id="go" class="gold">Ejecutar</button><button id="reset">Reiniciar</button></div>
+</div>
+<div class="row"><label for="binary">Entrada binaria</label><input id="binary" value="1011" maxlength="4" inputmode="numeric"><button id="load">Cargar</button><button id="carry">Probar 1111</button></div>
+<p>Empezá por la derecha. Un 1 se convierte en 0 y llevás uno a la casilla de la izquierda. Ante un 0 o un blanco, escribís 1 y terminás. Cada paso hacia la izquierda consume una casilla con un 1. En una entrada finita, acabarás encontrando un 0 o un blanco.</p>
+<a href="https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf">Sobre los números computables</a>
+<details id="parada"><summary>¿Podemos saber siempre si un programa terminará?</summary>
+<p>La suma anterior termina. La pregunta difícil es si puede existir un procedimiento que decida correctamente, para cualquier programa y cualquier entrada, si la ejecución se detendrá.</p>
+<ol><li>Imaginá un detector infalible H que siempre responde «termina» o «sigue para siempre».</li><li>Construí un programa D que consulta H sobre el código que recibe, usando ese mismo código como entrada. Si H dice «termina», D entra en bucle. En caso contrario, D termina.</li><li>Ahora dale a D su propio código. Cualquiera de las respuestas de H queda contradicha por lo que hace D. El supuesto detector universal no puede existir.</li></ol>
+<p>Esta es una presentación moderna del argumento de la parada. El trabajo de 1936 formuló la indecidibilidad de otra manera.</p><a href="https://plato.stanford.edu/entries/computability/">Stanford · Computabilidad</a></details>
+</section>
+<section id="llull" class="grid ink" data-label="De Leibniz a Llull" data-audio="8">
+<article><small>1666　 /　 1283　 /　 hacia 1274</small><h2>Combinar <i>ideas.</i></h2>
+<p>En 1666, Gottfried Wilhelm Leibniz exploró cómo combinar conceptos simples para formar otros más complejos. Siglos antes, Ramon Llull había buscado reglas para relacionar principios filosóficos y religiosos.</p>
+<p>La primera formulación de su <em>Ars</em> se sitúa hacia 1274. En 1283, la figura demostrativa de su <em>Ars demonstrativa</em> incorporó círculos móviles. Giralos para ver cómo cambia una combinación sin cambiar el alfabeto.</p>
+<p>Llull buscaba construir argumentos en el marco de su fe. La pregunta que nos trae de vuelta a Riemann es nuestra. ¿Cuánto de un razonamiento se puede expresar como una sucesión de reglas?</p>
+<a href="https://www.cambridge.org/core/journals/think/article/leibniz-and-the-mechanization-of-thought/FE77EDD8FCACDB496EAD87A683690083">Leibniz</a> · <a href="https://plato.stanford.edu/entries/llull/">Llull y las figuras</a> · <a href="https://www.ub.edu/llulldb/docs/Ambitos_Maribel.pdf">Datación del Ars</a></article>
+<div class="wheelbox"><canvas id="wheel" width="760" height="760"></canvas><label for="ring">Esquema libre de tres discos · Girar el central</label><input type="range" id="ring" min="0" max="11" value="2"><output id="letters"></output></div></section>
+</main>
+<footer><a href="#riemann">↑ Volver a Riemann</a><a href="#origenes">02 · Orígenes</a><a href="#creditos">Créditos</a></footer>
+<details id="creditos"><summary>Sobre esta edición · 15 de diciembre de 2026</summary><p>Boceto de los capítulos 01 y 02. Los dos ambientes son recreaciones generadas con GPT Image 2.6 Sunburst. El retrato histórico se conserva sin alterar. El archivo imaginario representa la magnitud del trabajo y no documenta una reunión real. Las pilas son comparaciones ilustrativas. Las fórmulas usan KaTeX y MathML. Datos numéricos calculados con mpmath. Voz sintética de Google Kore. Las referencias externas se abren en otra pestaña.</p></details>
+<dialog><button id="close" aria-label="Cerrar">×</button><small>Sobre inteligencia artificial</small><h3>Índice</h3><nav></nav></dialog>
+<div id="audioBar" hidden><button id="pause">Pausar</button><button id="stop">Terminar ×</button></div><div id="notice" role="status"></div>
+<script src="assets/katex.min.js"></script><script src="datos.js"></script><script src="atlas.js"></script>
+</body></html>

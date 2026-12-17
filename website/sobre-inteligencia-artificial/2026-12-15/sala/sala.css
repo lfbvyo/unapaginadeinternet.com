@@ -1,0 +1,115 @@
+html{scroll-padding:0;background:#051210;--pad:6vw}
+body{background:#091311;color:#fff1d9;overflow-x:hidden}
+header{pointer-events:none;background:linear-gradient(#020c0ae0,transparent);padding-bottom:38px}
+header>*{pointer-events:auto}
+#ambient{padding:10px;border-color:#fff5;background:#07141180}
+#ambient[aria-pressed=false] .loud,#ambient[aria-pressed=true] .silent{display:none}
+#hall,#camera,#wash,#stage,#spots,#scene{position:absolute;inset:0}
+#hall{position:fixed;isolation:isolate;overflow:hidden}
+#stage{margin:auto;right:auto;left:50%;width:max(100vw,177.77778dvh);height:max(100dvh,56.25vw);transform:translateX(-50%);background:url(lectores.jpg) center/cover}
+#scene,#spots{width:100%;height:100%}#spots,#wash{pointer-events:none}
+#journey{height:470vh;pointer-events:none}
+#camera{overflow:hidden;top:0;bottom:0;transition:filter .6s}
+#camera:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 53%,transparent 43%,#0004);pointer-events:none}
+#hall:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(transparent 80%,#010d0dc9)}
+#cover,#destination{position:absolute;top:51%;left:var(--pad);width:min(49vw,850px);transform:translateY(-50%);--tint:#ffcd88;pointer-events:none}
+#cover .row{pointer-events:auto}
+#cover h1{font-size:min(8.1vw,14vh);line-height:.95}
+#cover p{max-width:35ch;font-size:clamp(18px,1.5vw,25px);line-height:1.42}
+#cover .row{margin-top:32px}
+#cover button{min-height:48px;padding-inline:22px}
+#cover small:before{content:'';display:inline-block;width:41px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+#wash{background:linear-gradient(90deg,#061311f5 0%,#061312bf 30%,#09110e18 75%)}
+#destination{top:21%;opacity:0;width:85vw;text-shadow:0 2px 18px #000}
+#destination h2{font-size:clamp(34px,4.2vw,85px)}
+#dock{position:absolute;z-index:2;bottom:3.5vh;left:4.5%;right:4.5%;display:flex;align-items:center;justify-content:space-between}
+#dock button,#sunbox,#directions{color:#fff5e1;background:#04100dc4;backdrop-filter:blur(12px);border:1px solid #fbe7c45c;border-radius:32px}
+#directions{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;padding:3px;gap:14px;white-space:nowrap;font-size:14px}
+#directions button{padding:7px 11px;border:0;background:transparent;font-size:17px}
+#dock button:hover{background:#ffd89a;color:#18201b}
+#dock #time{font-variant-numeric:tabular-nums;gap:3px}
+#sunbox{position:absolute;bottom:12vh;left:5%;padding:20px 25px;z-index:3;border-radius:12px}
+#sunbox button{color:inherit}
+.spot{position:absolute;pointer-events:auto;border:none;transform:translate(-50%,-50%);padding:0;min-width:40px;min-height:40px;display:grid;place-items:center}
+.spot:active,.spot:hover{background:none;transform:translate(-50%,-50%)}
+.spot b{display:grid;place-items:center;font-size:21px;font-weight:400;background:#0917158c;color:white;width:35px;height:35px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 6px #ffe5b224,0 3px 13px #0004;transition:.3s}
+.spot:hover b,.spot:focus-visible b{background:#ffe1a7;color:#102723;box-shadow:0 0 0 9px #ffe5b243}
+.spot span{background:#091714ee;color:#fff3dd;position:absolute;bottom:calc(50% + 30px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:13px;opacity:0;transition:.32s;border-radius:6px;padding:8px 13px;pointer-events:none}
+.spot:hover span,.spot:focus-visible span,.spot.primary span{opacity:1;transform:translate(-50%,0)}
+.clean .spot:not(:hover,:focus-visible) *{opacity:0}
+#outside{position:fixed;z-index:11;inset:0;border:0;border-radius:0;background:#020e0d40;cursor:default}
+#readerBody{position:fixed;inset:0 0 0 auto;width:min(710px,56vw);overflow:auto;z-index:12;overscroll-behavior:contain;color:#202821;background:#f3ecde;box-shadow:-15px 0 90px #0214138a;scrollbar-width:thin;--tint:#855026}
+[hidden]{display:none!important}
+body.reading{overflow:hidden}
+#readerBody.left{inset:0 auto 0 0}
+#readerBody section{padding:80px clamp(22px,3.5vw,60px) 46px;display:block}
+#readerBody h2{font-size:clamp(40px,4.5vw,72px)}
+#readerBody p{font-size:17px}
+#readerBody figure:not(#lectura){max-width:270px;margin:0 auto 30px}
+#readerBody .ref{top:19px;left:3vw;right:auto}
+#dismiss{position:sticky;top:16px;z-index:2;float:right;margin-right:18px;width:44px;height:44px;border-radius:50%;font-size:24px;background:#102723;color:#fff}
+#readerBody .panel{padding:22px;clear:both}
+#readerBody .chartpair{grid-template-columns:1fr 2.3fr;gap:12px}
+#readerBody .chartpair>*{min-width:0}#readerBody .chartpair small{font-size:10px;letter-spacing:.04em}
+#readerBody .chartpair canvas{height:230px}
+#readerBody .math{font-size:19px}
+#readerBody #numbers button{height:34px}
+.nextread{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:30px;border-top:1px solid #a994763f;padding-top:20px}
+.nextread button{font-size:13px}
+#audioBar:not([hidden]){bottom:12vh}
+body.reading #audioBar:not([hidden]){left:22%;bottom:24px}
+body.reading:has(#readerBody.left) #audioBar:not([hidden]){left:78%}
+@media(max-width:820px){
+#readerBody{width:min(92vw,620px);top:13dvh!important;max-height:87dvh;width:100%;border-radius:20px 20px 0 0}
+#readerBody .panel{padding:14px}
+#readerBody .chartpair{grid-template-columns:1fr}
+#readerBody .math{font-size:16px}
+#cover{width:90vw;top:auto;bottom:15%;transform:none}
+#cover h1{font-size:min(15vw,12svh)}#cover p{font-size:17px;max-width:30ch}
+#cover .row{margin-top:18px;gap:10px}
+#cover small{font-size:10px}
+#cover button{font-size:13px;padding:8px 12px;min-height:41px}
+#wash{background:linear-gradient(#020f1005,#06171320 20%,#021311ce 64%,#00120ffa 100%)}
+#dock button{font-size:11px;padding:10px}
+#dock #directions{gap:4px;font-size:12px}
+#dock #directions button{padding:4px 7px}
+.extra{display:none}
+#camera{touch-action:pan-y}
+#ambient{padding:7px}
+#listen span{display:none}
+#listen{padding:9px}
+.spot b{width:30px;height:30px}
+body.reading #audioBar:not([hidden]),body.reading:has(#readerBody.left) #audioBar:not([hidden]){left:50%;top:1.5vh;bottom:auto}
+}
+@media(max-height:540px){#cover small,#cover p{display:none}#cover h1{font-size:13vh}#dock{bottom:6px}#cover{top:24%;bottom:auto;transform:none}#cover .row{margin-top:8px}}
+#readerBody #lectura{margin-top:16px}
+#readerBody #archivo h2{margin-top:18px}
+#readerBody #lectura figcaption{font:15px/1.35 Arial}
+#readerBody .chartpair canvas{cursor:crosshair}
+#readerBody .ref{font-size:13px}
+#readerBody .next{color:#ffe8c9}
+#readerBody button.local{color:white}
+#readerBody .detail-ref{display:block}
+#readerBody.left #dismiss{right:auto}
+#readerBody #file button{margin:8px 0 0 4px}
+#readerBody #stacks button{font-size:clamp(12px,1.12vw,16px)}
+#destination h2{margin-top:12px}#destination{text-shadow:0 0 12px #071510,0 1px 8px #000}
+#time,#ambient{touch-action:manipulation}
+#readerBody .ref{line-height:1}
+#look{position:absolute;z-index:3;bottom:12vh;left:50%;transform:translateX(-50%);background:#021314ba;white-space:nowrap;font-size:13px}
+#look:hover{color:white}
+@media(min-width:821px){#look{display:none}}
+.spot b{width:26px;height:26px;font-size:16px;box-shadow:0 0 0 4px #ffe5b21f,0 3px 13px #0004}
+.spot span{bottom:calc(50% + 24px)}
+.spot:hover b,.spot.primary b,.spot:focus-visible b{width:34px;height:34px;font-size:20px}
+.spot[aria-label="Los primos"] b,.spot[aria-label="La hipótesis"] b,.spot[aria-label="La recta crítica"] b,.spot[aria-label="De ceros a primos"] b{translate:0 135%}
+.spot[aria-label="Los primos"] b{translate:0 230%}
+.spot:hover b{translate:0 0}
+#look{font-size:12px}
+@media(max-width:420px){#dock button{padding:9px 7px}#dock #directions{gap:2px}#dock #directions button{padding:4px}#points{max-width:69px}#here{font-size:11px}}
+
+.spot[data-screen] {border-radius:3px;z-index:2}
+.spot[data-screen] b,.spot[data-screen]:hover b{translate:0 0;position:absolute;left:100%;top:100%;transform:translate(-58%,-36%);width:22px;height:22px;font-size:14px}
+.spot[data-screen]:hover{box-shadow:0 0 15px #62e1d03d,inset 0 0 12px #70ecdb25}
+.spot[data-screen] span{bottom:calc(100% + 8px)}
+.spot[data-screen]:hover b{background:#a1ece1}

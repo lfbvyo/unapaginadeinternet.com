@@ -1,6 +1,12 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Current Pages deployment
+
+Use website/ and build.mjs for the interactive site. Run npm run build and
+check dist/ as described in README.md. Do not publish the repository root.
+The React Static structure and commands below apply only to the archived site.
+
+## Legacy Project Structure & Module Organization
 - `src/` contains the React Static app entry points (`src/index.js`, `src/App.js`) and feature folders like `components/`, `pages/`, `hooks/`, `state/`, `utils/`, and `styles/`.
 - `public/` holds static files copied as-is to the build output.
 - `dist/` is the generated production site (created by build/export).
